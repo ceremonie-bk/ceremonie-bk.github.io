@@ -77,7 +77,25 @@ window.MARIAGE = {
     }
   ],
   "hebergements": null,
-  "listeMariage": null,
+  "listeMariage": {
+    "texte": {
+      "fr": "Votre présence à nos côtés est notre plus beau cadeau. Pour ceux qui souhaiteraient néanmoins nous gâter, une urne sera à votre disposition le jour du mariage.",
+      "nl": "Jullie aanwezigheid is ons mooiste geschenk. Wie ons toch graag iets wil geven, vindt op onze trouwdag een cadeaudoos."
+    },
+    "iban": "FR76 4061 8804 7000 0404 8906 597",
+    "bic": "BOUS FRPP XXX",
+    "titulaire": "Katia Demeester & Bruno Butruille",
+    "communication": {
+      "fr": "Mariage Katia & Bruno",
+      "nl": "Huwelijk Katia & Bruno"
+    },
+    "wero": "",
+    "lien": "",
+    "libelleLien": {
+      "fr": "Participer en ligne",
+      "nl": "Online bijdragen"
+    }
+  },
   "contacts": [
     {
       "nom": "Katia & Bruno",
