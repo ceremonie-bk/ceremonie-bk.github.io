@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Sécurité : la page ne peut charger que ses propres fichiers (polices comprises),
+       et n'envoyer des données qu'au script Google des réponses. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#fbfaf7">
+  <title>Katia &amp; Bruno — 22 mai 2027</title>
+  <meta name="description" content="Notre mariage : informations et réponse · Ons huwelijk: info en antwoord">
+  <meta property="og:title" content="Katia &amp; Bruno — 22 mai 2027">
+  <meta property="og:description" content="Notre mariage : informations et réponse · Ons huwelijk: info en antwoord">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/mrs-saint-delafield-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="textes.js"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+
+  <!-- ACCUEIL -->
+  <header class="hero" id="accueil">
+    <div class="langues" role="group" data-t-aria="langues" aria-label="Langue">
+      <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
+      <span aria-hidden="true">|</span>
+      <button type="button" data-lang="nl" lang="nl" aria-label="Nederlands">NL</button>
+    </div>
+    <div class="hero-inner">
+      <p class="prenom" data-bind="prenom1"></p>
+      <!-- Le « oui » calligraphié, retracé depuis le faire-part (tools/trace-oui.cjs) -->
+      <img class="oui-calli" src="assets/oui.svg" width="1680" height="380" alt="oui">
+      <p class="prenom" data-bind="prenom2"></p>
+      <p class="date-lettres" data-bind="dateEnLettres"></p>
+      <a class="bouton bouton-clair" href="#reponse" data-t="repondre">Répondre</a>
+      <p class="avant-le" data-t="avantLe"></p>
+    </div>
+    <a class="defiler" href="#infos" data-t-aria="voirInfos" aria-label="Voir les informations">&#8595;</a>
+  </header>
+
+  <nav class="menu" id="infos" aria-label="Sections">
+    <a href="#programme" data-t="menuProgramme">Programme</a>
+    <a href="#lieux" data-section="lieux" data-t="menuLieu">Lieu</a>
+    <a href="#hebergement" data-section="hebergements" data-t="menuHebergement">Hébergement</a>
+    <a href="#liste" data-section="listeMariage" data-t="menuListe">Liste</a>
+    <a href="#reponse" data-t="menuRepondre">Répondre</a>
+  </nav>
+
+  <main>
+    <!-- PHOTO -->
+    <figure class="photo">
+      <img src="assets/photo-640.jpg"
+           srcset="assets/photo-640.jpg 640w, assets/photo-1200.jpg 1200w"
+           sizes="(min-width: 40rem) 26rem, calc(100vw - 4rem)"
+           width="1200" height="1200" loading="lazy" decoding="async"
+           data-t-alt="photoAlt" alt="">
+    </figure>
+
+    <!-- PROGRAMME -->
+    <section id="programme" class="section">
+      <h2 data-t="titreProgramme">Programme</h2>
+      <p class="sous-titre"><span data-bind="dateCourte"></span> · <span data-bind="ville"></span></p>
+      <ol class="programme" data-list="programme"></ol>
+    </section>
+
+    <!-- LIEU -->
+    <section id="lieux" class="section" data-section="lieux">
+      <h2 data-t="titreLieu">Lieu</h2>
+      <div class="cartes" data-list="lieux"></div>
+    </section>
+
+    <!-- HÉBERGEMENT -->
+    <section id="hebergement" class="section" data-section="hebergements">
+      <h2 data-t="titreHebergement">Hébergement</h2>
+      <p class="sous-titre"><span data-t="introHebergement"></span><br><span data-t="conseilHebergement"></span></p>
+      <ul class="hebergements" data-list="hebergements"></ul>
+      <p class="texte-centre"><button type="button" class="lien-bouton" id="voir-tout" aria-controls="hebergement" hidden></button></p>
+    </section>
+
+    <!-- LISTE DE MARIAGE -->
+    <section id="liste" class="section" data-section="listeMariage">
+      <h2 data-t="titreListe">Liste de mariage</h2>
+      <p class="texte-centre texte-liste" data-bind="listeTexte"></p>
+      <div class="virement" id="virement" hidden>
+        <p class="virement-intro" data-t="introVirement"></p>
+        <dl id="virement-details"></dl>
+      </div>
+      <p class="texte-centre" id="liste-bouton" hidden><a class="bouton" id="liste-lien" target="_blank" rel="noopener"></a></p>
+    </section>
+
+    <!-- RÉPONSE -->
+    <section id="reponse" class="section section-reponse">
+      <h2 data-t="titreReponse">Votre réponse</h2>
+      <p class="sous-titre"><span data-t="sousTitreReponse1"></span><br><span data-t="sousTitreReponse2"></span></p>
+
+      <div class="deja-repondu" id="deja-repondu" hidden>
+        <p data-t="dejaRepondu"></p>
+        <button type="button" class="lien-bouton" id="nouvelle-reponse" data-t="modifier"></button>
+      </div>
+
+      <form id="formulaire" novalidate>
+        <div class="champ">
+          <label for="noms"><span data-t="labelNoms"></span> <span class="requis" aria-hidden="true">*</span></label>
+          <input id="noms" name="noms" type="text" autocomplete="name" maxlength="200" required data-t-ph="phNoms">
+        </div>
+
+        <fieldset class="champ">
+          <legend><span data-t="legendPresence"></span> <span class="requis" aria-hidden="true">*</span></legend>
+          <div class="choix">
+            <label class="pastille"><input type="radio" name="presence" value="oui" required><span data-t="oui"></span></label>
+            <label class="pastille"><input type="radio" name="presence" value="non"><span data-t="non"></span></label>
+          </div>
+        </fieldset>
+
+        <div id="si-oui" hidden>
+          <div class="rangee">
+            <div class="champ">
+              <label for="adultes" data-t="adultes"></label>
+              <input id="adultes" name="adultes" type="number" inputmode="numeric" min="0" max="20" value="1">
+            </div>
+            <div class="champ">
+              <label for="enfants" data-t="enfants"></label>
+              <input id="enfants" name="enfants" type="number" inputmode="numeric" min="0" max="20" value="0">
+            </div>
+          </div>
+          <div class="champ">
+            <label for="invites"><span data-t="labelInvites"></span> <span class="requis" aria-hidden="true">*</span></label>
+            <textarea id="invites" name="invites" rows="3" maxlength="1000" data-t-ph="phInvites"></textarea>
+          </div>
+          <div class="champ" id="champ-regime">
+            <label for="regime" data-t="labelRegime"></label>
+            <textarea id="regime" name="regime" rows="2" maxlength="500" data-t-ph="phRegime"></textarea>
+          </div>
+        </div>
+
+        <div class="champ">
+          <label for="contact"><span data-t="labelContact"></span> <span class="facultatif" data-t="facultatif"></span></label>
+          <input id="contact" name="contact" type="text" autocomplete="email" maxlength="200" data-t-ph="phContact">
+        </div>
+
+        <div class="champ">
+          <label for="message"><span data-t="labelMessage"></span> <span class="facultatif" data-t="facultatif"></span></label>
+          <textarea id="message" name="message" rows="3" maxlength="1000"></textarea>
+        </div>
+
+        <!-- Piège à robots : invisible pour les invités -->
+        <div class="piege" aria-hidden="true">
+          <label for="website" data-t="piege"></label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="erreur" id="erreur" role="alert" aria-live="assertive"></p>
+
+        <button type="submit" class="bouton bouton-plein" id="envoyer" data-t="envoyer"></button>
+
+        <p class="mention-form">
+          <span data-t="mentionForm"></span>
+          <a href="#confidentialite" data-t="enSavoirPlus"></a>
+        </p>
+      </form>
+
+      <div class="merci" id="merci" hidden tabindex="-1">
+        <p class="merci-titre" data-t="merciTitre"></p>
+        <p id="merci-texte"></p>
+        <p class="note-demo" id="note-demo" data-t="noteDemo" hidden></p>
+      </div>
+
+      <div class="clos" id="clos" hidden>
+        <p data-t="clos1"></p>
+        <p data-t="clos2"></p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact-section" class="section">
+      <h2 data-t="titreContact">Contact</h2>
+      <p class="sous-titre" data-t="sousTitreContact"></p>
+      <ul class="contacts" data-list="contacts"></ul>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <img class="oui-petit" src="assets/oui.svg" width="1680" height="380" alt="" aria-hidden="true">
+    <p><span data-bind="prenom1"></span> &amp; <span data-bind="prenom2"></span> · <span data-bind="dateCourte"></span></p>
+
+    <details class="confidentialite" id="confidentialite">
+      <summary data-t="confTitre"></summary>
+      <dl>
+        <dt data-t="confQui"></dt>
+        <dd data-t="confQuiTexte"></dd>
+        <dt data-t="confQuoi"></dt>
+        <dd data-t="confQuoiTexte"></dd>
+        <dt data-t="confPourquoi"></dt>
+        <dd data-t="confPourquoiTexte"></dd>
+        <dt data-t="confOu"></dt>
+        <dd data-t="confOuTexte"></dd>
+        <dt data-t="confDuree"></dt>
+        <dd data-t="confDureeTexte"></dd>
+        <dt data-t="confDroits"></dt>
+        <dd data-t="confDroitsTexte"></dd>
+      </dl>
+    </details>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
