@@ -79,8 +79,8 @@ window.MARIAGE = {
   "hebergements": null,
   "listeMariage": {
     "texte": {
-      "fr": "Votre présence à nos côtés est notre plus beau cadeau.\nPour ceux qui souhaiteraient néanmoins nous gâter, une urne sera à votre disposition le jour du mariage.",
-      "nl": "Jullie aanwezigheid is ons mooiste geschenk.\nWie ons toch graag iets wil geven, vindt op onze trouwdag een cadeaudoos."
+      "fr": "Votre présence à nos côtés est notre plus beau cadeau.\nSi vous souhaitez néanmoins nous gâter, vous nous aiderez à réaliser un rêve : un beau voyage en Asie.\nUne urne sera à votre disposition le jour du mariage.",
+      "nl": "Jullie aanwezigheid is ons mooiste geschenk.\nWie ons toch graag iets wil geven, helpt ons een droom waar te maken: een mooie reis naar Azië.\nOp onze trouwdag staat er een cadeaudoos voor jullie klaar."
     },
     "iban": "FR76 4061 8804 7000 0404 8906 597",
     "bic": "BOUS FRPP XXX",
